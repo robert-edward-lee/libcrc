@@ -124,7 +124,6 @@ class Algo(object):
             align = self.width // 4 + bool(self.width % 4)
             ret += f'({self.actual_width:>2},'
 
-            # ret += f'{' ':>{17 - align}}'
             ret += f' {self.width:>2},'
 
             ret += f'{' ':>{9 - align}}'
