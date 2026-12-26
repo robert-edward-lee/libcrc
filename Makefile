@@ -123,13 +123,18 @@ format:
 
 .PHONY: test version
 
+define VERSION_CONTENT
+#ifndef H_CRC_VERSION
+#define H_CRC_VERSION
+
+#define CRC_VERSION_MAJOR $(PROJECT_VERSION_MAJOR)
+#define CRC_VERSION_MINOR $(PROJECT_VERSION_MINOR)
+#define CRC_VERSION_PATCH $(PROJECT_VERSION_PATCH)
+#define CRC_VERSION_STRING "$(PROJECT_VERSION)"
+
+#endif /* H_CRC_VERSION */
+endef
+
 version:
-	@echo "#ifndef H_CRC_VERSION"								 > include/crc/version.h
-	@echo "#define H_CRC_VERSION"								>> include/crc/version.h
-	@echo ""													>> include/crc/version.h
-	@echo "#define CRC_VERSION_MAJOR $(PROJECT_VERSION_MAJOR)"	>> include/crc/version.h
-	@echo "#define CRC_VERSION_MINOR $(PROJECT_VERSION_MINOR)"	>> include/crc/version.h
-	@echo "#define CRC_VERSION_PATCH $(PROJECT_VERSION_PATCH)"	>> include/crc/version.h
-	@echo "#define CRC_VERSION_STRING \"$(PROJECT_VERSION)\""	>> include/crc/version.h
-	@echo ""													>> include/crc/version.h
-	@echo "#endif /* H_CRC_VERSION */"							>> include/crc/version.h
+	@$(file >include/crc/version.h,$(VERSION_CONTENT))
+	@cd .
