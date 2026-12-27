@@ -298,7 +298,13 @@ with open('bench/crc_bench.cpp', 'w+', encoding='utf-8', newline='\n') as f:
     f.write(BENCH_BEGIN)
 
     for algo in test_algos:
-        if algo.actual_width != 128:
-            f.write(algo.str_bench())
+        if algo.actual_width == 128 and not flag128:
+            flag128 = True
+            f.write('\n#if CRC_HAS_128BIT_ALGO\n')
+
+        f.write(algo.str_bench())
+
+    if flag128:
+        f.write('#endif\n')
 
     f.write(BENCH_END)

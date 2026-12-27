@@ -112,3 +112,7 @@ crc_bench(CRC64_NVME);
 crc_bench(CRC64_REDIS);
 crc_bench(CRC64_WE);
 crc_bench(CRC64_XZ);
+
+#if CRC_HAS_128BIT_ALGO
+crc_bench(CRC82_DARC);
+#endif
