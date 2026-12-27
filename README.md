@@ -80,13 +80,14 @@ uint16_t table[256];
 uint16_t value;
 Crc16 crc;
 
-#define CRC16_CUSTOM (<custom_rwidth>, <custom_width>, <custom_poly>, <custom_init>, <custom_refin>, <custom_refout>, <custom_xorout>, <custom_check>, <custom_residue>)
+#define CRC16_CUSTOM (16, 16, 0x8005, 0x0000, 1, 1, 0x0000, 0xBB3D, 0x0000)
 
 if(crc16_init_static(&crc, CRC16_CUSTOM, table) != CRC_OK) {
     /* отработка ошибки */
 }
 value = crc16_checksum(&crc, data, sizeof(data) - 1);
 ```
+Первое число в кортеже — `<custom_rwidth>`: разрядность целочисленного типа, на котором выполняются вычисления (8, 16, 32, 64 или 128; для 128 бит требуется поддержка `__int128`). Второе число — `<custom_width>`: действительная ширина многочлена алгоритма (не больше `<custom_rwidth>`). Далее следуют `poly`, `init`, `refin`, `refout`, `xorout`, `check` и `residue`.
 
 ### Сборка и использование в проекте
 Для сборки в качестве статической библиотеки: `make static`. Собранная библиотека будет находится в папке *build*
