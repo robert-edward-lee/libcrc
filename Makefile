@@ -77,20 +77,28 @@ static: $(BUILD_DIR) $(STATIC_LIB)
 
 shared: $(BUILD_DIR) $(SHARED_LIB)
 
-ifeq ($(TERM),)
-define mk_dir
-	cmd /E:ON /C mkdir $(subst /,\,$(1))
-endef
-define rm_dir
-	cmd /E:ON /C rmdir /q /s $(subst /,\,$(1))
-endef
-else
+ifeq ($(shell echo $${0+posix}),posix)
 define mk_dir
 	mkdir -p $(1)
 endef
 define rm_dir
 	rm -rf $(1)
 endef
+define rm_files
+	$(RM) $(1) 2>/dev/null
+endef
+DEV_NULL = /dev/null
+else
+define mk_dir
+	cmd /E:ON /C if not exist $(subst /,\,$(1)) mkdir $(subst /,\,$(1))
+endef
+define rm_dir
+	cmd /E:ON /C if exist $(subst /,\,$(1)) rmdir /q /s $(subst /,\,$(1))
+endef
+define rm_files
+	cmd /E:ON /C del /q /f $(subst /,\,$(1)) >NUL 2>&1
+endef
+DEV_NULL = NUL
 endif
 
 $(BUILD_DIR):
@@ -101,8 +109,7 @@ dox:
 	@doxygen doxyfile
 
 clean:
-	@$(RM) \
-		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.a,$(dir))) \
+	@-$(call rm_files,$(foreach dir,$(WORK_DIRS),$(addsuffix /*.a,$(dir))) \
 		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.d,$(dir))) \
 		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.dll,$(dir))) \
 		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.exe,$(dir))) \
@@ -110,16 +117,15 @@ clean:
 		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.o,$(dir))) \
 		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.obj,$(dir))) \
 		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.so,$(dir))) \
-		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.tds,$(dir))) \
-		2> /dev/null ||:
-	@$(call rm_dir,build) 2> /dev/null ||:
-	@$(call rm_dir,doc) 2> /dev/null ||:
+		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.tds,$(dir))))
+	@-$(call rm_dir,build)
+	@-$(call rm_dir,doc)
 
 format:
-	@clang-format -style=file:./.clang-format -i \
+	@-clang-format -style=file:./.clang-format -i \
 		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.c,$(dir))) \
 		$(foreach dir,$(WORK_DIRS),$(addsuffix /*.h,$(dir))) \
-		2> /dev/null ||:
+		2> $(DEV_NULL)
 
 .PHONY: test version
 
@@ -137,4 +143,3 @@ endef
 
 version:
 	@$(file >include/crc/version.h,$(VERSION_CONTENT))
-	@cd .
