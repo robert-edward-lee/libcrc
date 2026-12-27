@@ -43,6 +43,6 @@ CXX = $(TOOLCHAIN_PREFIX)g++
 STDCXX_FLAGS = -std=gnu++11
 BENCH_FLAGS = -Ipicobench/include -march=native
 
-bench: version $(BUILD_DIR) $(STATIC_LIB)
+bench: version $(BUILD_DIR) $(STATIC_LIB) $(PICOBENCH_HEADER)
 	@$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) $(TEST_CFLAGS) bench/crc_bench.cpp $(STATIC_LIB) -o $(BUILD_DIR)/$@
 	@$(BUILD_DIR)/$@

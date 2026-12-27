@@ -11,6 +11,7 @@ PROJECT_VERSION = $(PROJECT_VERSION_MAJOR).$(PROJECT_VERSION_MINOR).$(PROJECT_VE
 #                              ОПРЕДЕЛЕНИЯ ПАПОК                               #
 ################################################################################
 BUILD_DIR = build/$(TOOLCHAIN_PREFIX)$(CC)
+PICOBENCH_HEADER = picobench/include/picobench/picobench.hpp
 SOURCE_DIRS = src
 INCLUDE_DIRS = include src
 TEST_DIR = test
@@ -103,6 +104,10 @@ endif
 
 $(BUILD_DIR):
 	@$(call mk_dir,$@)
+
+$(PICOBENCH_HEADER):
+	@echo "picobench not found: git clone --depth 1 https://github.com/iboB/picobench.git" >&2
+	@exit 1
 
 dox:
 	@$(call mk_dir,doc)

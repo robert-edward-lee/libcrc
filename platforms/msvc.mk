@@ -49,6 +49,6 @@ CXX = cl
 STDCXX_FLAGS = /EHsc
 BENCH_FLAGS = /Ipicobench/include
 
-bench: version $(BUILD_DIR) $(STATIC_LIB)
+bench: version $(BUILD_DIR) $(STATIC_LIB) $(PICOBENCH_HEADER)
 	@$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) $(TEST_CFLAGS) bench/crc_bench.cpp $(STATIC_LIB) /Fe:$(BUILD_DIR)/$@
 	@$(BUILD_DIR)/$@
