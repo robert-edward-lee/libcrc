@@ -1,7 +1,9 @@
+.tmp/
 .vs/
 .vscode/
 build/
 doc/
+picobench/
 
 *.d
 *.exe

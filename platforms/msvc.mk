@@ -26,15 +26,15 @@ DEPEND_FLAGS =
 EXTRA_FLAGS += /nologo
 
 $(STATIC_LIB): $(OBJECTS)
-	@echo '  AR      ' $@
+	$(info AR       $@)
 	@$(AR) $(ARFLAGS) /out:$@ $^
 
 $(SHARED_LIB): $(OBJECTS)
-	@echo '  LD      ' $@
+	$(info LD       $@)
 	@$(LD) $(LDFLAGS) /out:$@ $^
 
 $(BUILD_DIR)/%.o: %.c
-	@echo '  CC      ' $@
+	$(info CC       $@)
 	@$(CC) /c $(CFLAGS) /Fo:$@ $<
 
 test: version $(BUILD_DIR) $(STATIC_LIB)
@@ -42,12 +42,13 @@ test: version $(BUILD_DIR) $(STATIC_LIB)
 	@$(BUILD_DIR)/$@
 
 print: $(BUILD_DIR) $(STATIC_LIB)
-	@$(CC) $(CFLAGS) /DCRC_NAME=$(CRC_NAME) /DCRC_WIDTH=$(CRC_WIDTH) test/crc_print.c $(STATIC_LIB) /Fe:$(BUILD_DIR)/$@
+	@$(CC) $(CFLAGS) /DCRC_NAME=$(CRC_NAME) test/crc_print.c $(STATIC_LIB) /Fe:$(BUILD_DIR)/$@
 	@$(BUILD_DIR)/$@
 
 CXX = cl
 STDCXX_FLAGS = /EHsc
+BENCH_FLAGS = /Ipicobench/include
 
-bench: version $(BUILD_DIR) $(STATIC_LIB)
-	@$(CXX) /Ipicobench/include $(CXXFLAGS) $(TEST_CFLAGS) bench/crc_bench.cpp $(STATIC_LIB) /Fe:$(BUILD_DIR)/$@
+bench: version $(BUILD_DIR) $(STATIC_LIB) $(PICOBENCH_HEADER)
+	@$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) $(TEST_CFLAGS) bench/crc_bench.cpp $(STATIC_LIB) /Fe:$(BUILD_DIR)/$@
 	@$(BUILD_DIR)/$@

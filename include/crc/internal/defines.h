@@ -11,14 +11,20 @@
 #define CRC_DO_CONCAT(a, b) a##b
 #define CRC_CONCAT(a, b) CRC_DO_CONCAT(a, b)
 
+#define CRC_DO_TRICAT(a, b, c) a##b##c
+#define CRC_TRICAT(a, b, c) CRC_DO_TRICAT(a, b, c)
+
 #define CRC_DO_STR(s) #s
 #define CRC_STR(s) CRC_DO_STR(s)
 
-#define CRC_DO_EXPAND_CTOR(width, poly, init, refin, refout, xorout, check, residue) \
+#define CRC_DO_EXPAND_CTOR(rwidth, width, poly, init, refin, refout, xorout, check, residue) \
     width, poly, init, refin, refout, xorout
 #define CRC_EXPAND_CTOR(algo) CRC_DO_EXPAND_CTOR algo
 
-#define CRC_DO_EXPAND_CHECK(width, poly, init, refin, refout, xorout, check, residue) check
+#define CRC_DO_EXPAND_RWIDTH(rwidth, width, poly, init, refin, refout, xorout, check, residue) rwidth
+#define CRC_EXPAND_RWIDTH(algo) CRC_DO_EXPAND_RWIDTH algo
+
+#define CRC_DO_EXPAND_CHECK(rwidth, width, poly, init, refin, refout, xorout, check, residue) check
 #define CRC_EXPAND_CHECK(algo) CRC_DO_EXPAND_CHECK algo
 
 /******************************************************************************/
@@ -105,7 +111,7 @@
 #define CRC_STATIC_ASSERT(expr) static_assert(expr)
 #define CRC_STATIC_ASSERT_MSG(expr, msg) static_assert(expr, msg)
 #elif CRC_STDC_VERSION_CHECK(201112)
-#define CRC_STATIC_ASSERT(expr) _Static_assert(expr, STR(expr))
+#define CRC_STATIC_ASSERT(expr) _Static_assert(expr, CRC_STR(expr))
 #define CRC_STATIC_ASSERT_MSG(expr, msg) _Static_assert(expr, msg)
 #else
 #define CRC_MAKE_ASSERT_NAME(a) CRC_CONCAT(a, __COUNTER__)
@@ -117,7 +123,7 @@
 #define CRC_STATIC_ASSERT(expr) static_assert(expr)
 #define CRC_STATIC_ASSERT_MSG(expr, msg) static_assert(expr, msg)
 #elif CRC_CXX_VERSION_CHECK(200410)
-#define CRC_STATIC_ASSERT(expr) static_assert(expr, STR(expr))
+#define CRC_STATIC_ASSERT(expr) static_assert(expr, CRC_STR(expr))
 #define CRC_STATIC_ASSERT_MSG(expr, msg) static_assert(expr, msg)
 #else
 #define CRC_MAKE_ASSERT_NAME(a) CRC_CONCAT(a, __COUNTER__)

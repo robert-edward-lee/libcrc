@@ -38,12 +38,13 @@ test: version $(BUILD_DIR) $(STATIC_LIB)
 	@$(BUILD_DIR)/$@
 
 print: $(BUILD_DIR) $(STATIC_LIB)
-	@$(CC) $(CFLAGS) -DCRC_NAME=$(CRC_NAME) -DCRC_WIDTH=$(CRC_WIDTH) test/crc_print.c $(STATIC_LIB) -o $(BUILD_DIR)/$@
+	@$(CC) $(CFLAGS) -DCRC_NAME=$(CRC_NAME) test/crc_print.c $(STATIC_LIB) -o $(BUILD_DIR)/$@
 	@$(BUILD_DIR)/$@
 
 CXX = $(TOOLCHAIN_PREFIX)g++
 STDCXX_FLAGS = -std=gnu++11
+BENCH_FLAGS = -Ipicobench/include -march=native
 
-bench: version $(BUILD_DIR) $(STATIC_LIB)
-	@$(CXX) -Ipicobench/include $(CXXFLAGS) $(TEST_CFLAGS) bench/crc_bench.cpp $(STATIC_LIB) -o $(BUILD_DIR)/$@
+bench: version $(BUILD_DIR) $(STATIC_LIB) $(PICOBENCH_HEADER)
+	@$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) $(TEST_CFLAGS) bench/crc_bench.cpp $(STATIC_LIB) -o $(BUILD_DIR)/$@
 	@$(BUILD_DIR)/$@
