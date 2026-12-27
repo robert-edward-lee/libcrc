@@ -111,7 +111,7 @@
 #define CRC_STATIC_ASSERT(expr) static_assert(expr)
 #define CRC_STATIC_ASSERT_MSG(expr, msg) static_assert(expr, msg)
 #elif CRC_STDC_VERSION_CHECK(201112)
-#define CRC_STATIC_ASSERT(expr) _Static_assert(expr, STR(expr))
+#define CRC_STATIC_ASSERT(expr) _Static_assert(expr, CRC_STR(expr))
 #define CRC_STATIC_ASSERT_MSG(expr, msg) _Static_assert(expr, msg)
 #else
 #define CRC_MAKE_ASSERT_NAME(a) CRC_CONCAT(a, __COUNTER__)
@@ -123,7 +123,7 @@
 #define CRC_STATIC_ASSERT(expr) static_assert(expr)
 #define CRC_STATIC_ASSERT_MSG(expr, msg) static_assert(expr, msg)
 #elif CRC_CXX_VERSION_CHECK(200410)
-#define CRC_STATIC_ASSERT(expr) static_assert(expr, STR(expr))
+#define CRC_STATIC_ASSERT(expr) static_assert(expr, CRC_STR(expr))
 #define CRC_STATIC_ASSERT_MSG(expr, msg) static_assert(expr, msg)
 #else
 #define CRC_MAKE_ASSERT_NAME(a) CRC_CONCAT(a, __COUNTER__)
