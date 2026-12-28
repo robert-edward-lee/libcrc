@@ -104,7 +104,7 @@ typedef struct {
     \return Код ошибки
     \brief Инициализация "объекта" \ref Crc8
 */
-CRC_NOTHROW CrcErrors crc8_init_static_(Crc8 *crc,
+CRC_EXPORT CRC_NOTHROW CrcErrors crc8_init_static_(Crc8 *crc,
                                         crc_u8 width,
                                         crc_u8 poly,
                                         crc_u8 init,
@@ -131,7 +131,7 @@ CRC_NOTHROW CrcErrors crc8_init_static_(Crc8 *crc,
     \param[in] table Предварительно выделенная память размером 2x256 байт для хранения таблицы расчёта
     \brief Инициализация "объекта" \ref Crc16
 */
-CRC_NOTHROW CrcErrors crc16_init_static_(Crc16 *crc,
+CRC_EXPORT CRC_NOTHROW CrcErrors crc16_init_static_(Crc16 *crc,
                                          crc_u8 width,
                                          crc_u16 poly,
                                          crc_u16 init,
@@ -158,7 +158,7 @@ CRC_NOTHROW CrcErrors crc16_init_static_(Crc16 *crc,
     \param[in] table Предварительно выделенная память размером 4x256 байт для хранения таблицы расчёта
     \brief Инициализация "объекта" \ref Crc32
 */
-CRC_NOTHROW CrcErrors crc32_init_static_(Crc32 *crc,
+CRC_EXPORT CRC_NOTHROW CrcErrors crc32_init_static_(Crc32 *crc,
                                          crc_u8 width,
                                          crc_u32 poly,
                                          crc_u32 init,
@@ -185,7 +185,7 @@ CRC_NOTHROW CrcErrors crc32_init_static_(Crc32 *crc,
     \param[in] table Предварительно выделенная память размером 8x256 байт для хранения таблицы расчёта
     \brief Инициализация "объекта" \ref Crc64
 */
-CRC_NOTHROW CrcErrors crc64_init_static_(Crc64 *crc,
+CRC_EXPORT CRC_NOTHROW CrcErrors crc64_init_static_(Crc64 *crc,
                                          crc_u8 width,
                                          crc_u64 poly,
                                          crc_u64 init,
@@ -211,7 +211,7 @@ CRC_NOTHROW CrcErrors crc64_init_static_(Crc64 *crc,
     \return Указатель на объект Crc
     \brief Инициализация "объекта" \ref Crc8, таблица при этом будет создана динамически
 */
-CRC_NOTHROW Crc8 *crc8_init_(crc_u8 width, crc_u8 poly, crc_u8 init, crc_bool refin, crc_bool refout, crc_u8 xorout);
+CRC_EXPORT CRC_NOTHROW Crc8 *crc8_init_(crc_u8 width, crc_u8 poly, crc_u8 init, crc_bool refin, crc_bool refout, crc_u8 xorout);
 /**
     \param[in,out] crc Указатель на предварительно созданный экземпляр \ref Crc8
     \param[in] algo Каталожный алгоритм из файла crc/catalog.h или свой собственный
@@ -228,7 +228,7 @@ CRC_NOTHROW Crc8 *crc8_init_(crc_u8 width, crc_u8 poly, crc_u8 init, crc_bool re
     \return Указатель на объект Crc
     \brief Инициализация "объекта" \ref Crc16, таблица при этом будет создана динамически
 */
-CRC_NOTHROW Crc16 *
+CRC_EXPORT CRC_NOTHROW Crc16 *
 crc16_init_(crc_u8 width, crc_u16 poly, crc_u16 init, crc_bool refin, crc_bool refout, crc_u16 xorout);
 /**
     \param[in,out] crc Указатель на предварительно созданный экземпляр \ref Crc16
@@ -246,7 +246,7 @@ crc16_init_(crc_u8 width, crc_u16 poly, crc_u16 init, crc_bool refin, crc_bool r
     \return Указатель на объект Crc
     \brief Инициализация "объекта" \ref Crc32, таблица при этом будет создана динамически
 */
-CRC_NOTHROW Crc32 *
+CRC_EXPORT CRC_NOTHROW Crc32 *
 crc32_init_(crc_u8 width, crc_u32 poly, crc_u32 init, crc_bool refin, crc_bool refout, crc_u32 xorout);
 /**
     \param[in,out] crc Указатель на предварительно созданный экземпляр \ref Crc32
@@ -264,7 +264,7 @@ crc32_init_(crc_u8 width, crc_u32 poly, crc_u32 init, crc_bool refin, crc_bool r
     \return Указатель на объект Crc
     \brief Инициализация "объекта" \ref Crc64, таблица при этом будет создана динамически
 */
-CRC_NOTHROW Crc64 *
+CRC_EXPORT CRC_NOTHROW Crc64 *
 crc64_init_(crc_u8 width, crc_u64 poly, crc_u64 init, crc_bool refin, crc_bool refout, crc_u64 xorout);
 /**
     \param[in,out] crc Указатель на предварительно созданный экземпляр \ref Crc64
@@ -277,22 +277,22 @@ crc64_init_(crc_u8 width, crc_u64 poly, crc_u64 init, crc_bool refin, crc_bool r
     \param[in,out] crc Экземпляр \ref Crc8
     \brief Очистка памяти если crc инициализирован при помощи \ref crc8_init_
 */
-CRC_NOTHROW void crc8_destroy(Crc8 *crc);
+CRC_EXPORT CRC_NOTHROW void crc8_destroy(Crc8 *crc);
 /**
     \param[in,out] crc Экземпляр \ref Crc16
     \brief Очистка памяти если crc инициализирован при помощи \ref crc16_init_
 */
-CRC_NOTHROW void crc16_destroy(Crc16 *crc);
+CRC_EXPORT CRC_NOTHROW void crc16_destroy(Crc16 *crc);
 /**
     \param[in,out] crc Экземпляр \ref Crc32
     \brief Очистка памяти если crc инициализирован при помощи \ref crc32_init_
 */
-CRC_NOTHROW void crc32_destroy(Crc32 *crc);
+CRC_EXPORT CRC_NOTHROW void crc32_destroy(Crc32 *crc);
 /**
     \param[in,out] crc Экземпляр \ref Crc64
     \brief Очистка памяти если crc инициализирован при помощи \ref crc64_init_
 */
-CRC_NOTHROW void crc64_destroy(Crc64 *crc);
+CRC_EXPORT CRC_NOTHROW void crc64_destroy(Crc64 *crc);
 #endif /* CRC_USE_HEAP */
 /**
     \param[in,out] crc Экземпляр \ref Crc8
@@ -301,7 +301,7 @@ CRC_NOTHROW void crc64_destroy(Crc64 *crc);
     \brief Обновление промежуточного значения контрольной суммы в \ref Crc8::value. Функция позволяет вычислять CRC
     итеративно
 */
-CRC_NOTHROW void crc8_update(Crc8 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW void crc8_update(Crc8 *crc, const void *bytes, size_t size);
 /**
     \param[in,out] crc Экземпляр \ref Crc16
     \param[in] bytes Данные для вычисления
@@ -309,7 +309,7 @@ CRC_NOTHROW void crc8_update(Crc8 *crc, const void *bytes, size_t size);
     \brief Обновление промежуточного значения контрольной суммы в \ref Crc16::value. Функция позволяет вычислять CRC
     итеративно
 */
-CRC_NOTHROW void crc16_update(Crc16 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW void crc16_update(Crc16 *crc, const void *bytes, size_t size);
 /**
     \param[in,out] crc Экземпляр \ref Crc32
     \param[in] bytes Данные для вычисления
@@ -317,7 +317,7 @@ CRC_NOTHROW void crc16_update(Crc16 *crc, const void *bytes, size_t size);
     \brief Обновление промежуточного значения контрольной суммы в \ref Crc32::value. Функция позволяет вычислять CRC
     итеративно
 */
-CRC_NOTHROW void crc32_update(Crc32 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW void crc32_update(Crc32 *crc, const void *bytes, size_t size);
 /**
     \param[in,out] crc Экземпляр \ref Crc64
     \param[in] bytes Данные для вычисления
@@ -325,7 +325,7 @@ CRC_NOTHROW void crc32_update(Crc32 *crc, const void *bytes, size_t size);
     \brief Обновление промежуточного значения контрольной суммы в \ref Crc64::value. Функция позволяет вычислять CRC
     итеративно
 */
-CRC_NOTHROW void crc64_update(Crc64 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW void crc64_update(Crc64 *crc, const void *bytes, size_t size);
 /**
     \param[in,out] crc Экземпляр \ref Crc8
     \return Контрольная сумма
@@ -333,7 +333,7 @@ CRC_NOTHROW void crc64_update(Crc64 *crc, const void *bytes, size_t size);
     помощью \ref crc8_update. Также происходит очистка значения \ref Crc8::value и "объект" crc можно использовать для
     нового вычисления
 */
-CRC_NOTHROW crc_u8 crc8_finalize(Crc8 *crc);
+CRC_EXPORT CRC_NOTHROW crc_u8 crc8_finalize(Crc8 *crc);
 /**
     \param[in,out] crc Экземпляр \ref Crc16
     \return Контрольная сумма
@@ -341,7 +341,7 @@ CRC_NOTHROW crc_u8 crc8_finalize(Crc8 *crc);
     помощью \ref crc16_update. Также происходит очистка значения \ref Crc16::value и "объект" crc можно использовать для
     нового вычисления
 */
-CRC_NOTHROW crc_u16 crc16_finalize(Crc16 *crc);
+CRC_EXPORT CRC_NOTHROW crc_u16 crc16_finalize(Crc16 *crc);
 /**
     \param[in,out] crc Экземпляр \ref Crc32
     \return Контрольная сумма
@@ -349,7 +349,7 @@ CRC_NOTHROW crc_u16 crc16_finalize(Crc16 *crc);
     помощью \ref crc32_update. Также происходит очистка значения \ref Crc32::value и "объект" crc можно использовать для
     нового вычисления
 */
-CRC_NOTHROW crc_u32 crc32_finalize(Crc32 *crc);
+CRC_EXPORT CRC_NOTHROW crc_u32 crc32_finalize(Crc32 *crc);
 /**
     \param[in,out] crc Экземпляр \ref Crc64
     \return Контрольная сумма
@@ -357,7 +357,7 @@ CRC_NOTHROW crc_u32 crc32_finalize(Crc32 *crc);
     помощью \ref crc64_update. Также происходит очистка значения \ref Crc64::value и "объект" crc можно использовать для
     нового вычисления
 */
-CRC_NOTHROW crc_u64 crc64_finalize(Crc64 *crc);
+CRC_EXPORT CRC_NOTHROW crc_u64 crc64_finalize(Crc64 *crc);
 /**
     \param[in,out] crc Экземпляр \ref Crc8
     \param[in] bytes Данные для вычисления
@@ -365,7 +365,7 @@ CRC_NOTHROW crc_u64 crc64_finalize(Crc64 *crc);
     \return Контрольная сумма
     \brief Вычисление контрольной суммы "за один присест"
 */
-CRC_NOTHROW crc_u8 crc8_checksum(Crc8 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW crc_u8 crc8_checksum(Crc8 *crc, const void *bytes, size_t size);
 /**
     \param[in,out] crc Экземпляр \ref Crc16
     \param[in] bytes Данные для вычисления
@@ -373,7 +373,7 @@ CRC_NOTHROW crc_u8 crc8_checksum(Crc8 *crc, const void *bytes, size_t size);
     \return Контрольная сумма
     \brief Вычисление контрольной суммы "за один присест"
 */
-CRC_NOTHROW crc_u16 crc16_checksum(Crc16 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW crc_u16 crc16_checksum(Crc16 *crc, const void *bytes, size_t size);
 /**
     \param[in,out] crc Экземпляр \ref Crc32
     \param[in] bytes Данные для вычисления
@@ -381,7 +381,7 @@ CRC_NOTHROW crc_u16 crc16_checksum(Crc16 *crc, const void *bytes, size_t size);
     \return Контрольная сумма
     \brief Вычисление контрольной суммы "за один присест"
 */
-CRC_NOTHROW crc_u32 crc32_checksum(Crc32 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW crc_u32 crc32_checksum(Crc32 *crc, const void *bytes, size_t size);
 /**
     \param[in,out] crc Экземпляр \ref Crc64
     \param[in] bytes Данные для вычисления
@@ -389,7 +389,7 @@ CRC_NOTHROW crc_u32 crc32_checksum(Crc32 *crc, const void *bytes, size_t size);
     \return Контрольная сумма
     \brief Вычисление контрольной суммы "за один присест"
 */
-CRC_NOTHROW crc_u64 crc64_checksum(Crc64 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW crc_u64 crc64_checksum(Crc64 *crc, const void *bytes, size_t size);
 
 #if CRC_HAS_128BIT_ALGO
 /**
@@ -420,7 +420,7 @@ typedef struct {
     \param[in] table Предварительно выделенная память размером 128x256 байт для хранения таблицы расчёта
     \brief Инициализация "объекта" \ref Crc128
 */
-CRC_NOTHROW CrcErrors crc128_init_static_(Crc128 *crc,
+CRC_EXPORT CRC_NOTHROW CrcErrors crc128_init_static_(Crc128 *crc,
                                           crc_u8 width,
                                           crc_u128 poly,
                                           crc_u128 init,
@@ -446,7 +446,7 @@ CRC_NOTHROW CrcErrors crc128_init_static_(Crc128 *crc,
     \return Указатель на объект Crc
     \brief Инициализация "объекта" \ref Crc128, таблица при этом будет создана динамически
 */
-CRC_NOTHROW Crc128 *
+CRC_EXPORT CRC_NOTHROW Crc128 *
 crc128_init_(crc_u8 width, crc_u128 poly, crc_u128 init, crc_bool refin, crc_bool refout, crc_u128 xorout);
 /**
     \param[in,out] crc Указатель на предварительно созданный экземпляр \ref Crc128
@@ -459,7 +459,7 @@ crc128_init_(crc_u8 width, crc_u128 poly, crc_u128 init, crc_bool refin, crc_boo
     \param[in,out] crc Экземпляр \ref Crc128
     \brief Очистка памяти если crc инициализирован при помощи \ref crc128_
 */
-CRC_NOTHROW void crc128_destroy(Crc128 *crc);
+CRC_EXPORT CRC_NOTHROW void crc128_destroy(Crc128 *crc);
 #endif /* CRC_USE_HEAP */
 /**
     \param[in,out] crc Экземпляр \ref Crc128
@@ -468,7 +468,7 @@ CRC_NOTHROW void crc128_destroy(Crc128 *crc);
     \brief Обновление промежуточного значения контрольной суммы в \ref Crc128::value. Функция позволяет вычислять CRC
     итеративно
 */
-CRC_NOTHROW void crc128_update(Crc128 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW void crc128_update(Crc128 *crc, const void *bytes, size_t size);
 /**
     \param[in,out] crc Экземпляр \ref Crc128
     \return Контрольная сумма
@@ -476,7 +476,7 @@ CRC_NOTHROW void crc128_update(Crc128 *crc, const void *bytes, size_t size);
     помощью \ref crc128_update. Также происходит очистка значения \ref Crc128::value и "объект" crc можно использовать
    для нового вычисления
 */
-CRC_NOTHROW crc_u128 crc128_finalize(Crc128 *crc);
+CRC_EXPORT CRC_NOTHROW crc_u128 crc128_finalize(Crc128 *crc);
 /**
     \param[in,out] crc Экземпляр \ref Crc128
     \param[in] bytes Данные для вычисления
@@ -484,7 +484,7 @@ CRC_NOTHROW crc_u128 crc128_finalize(Crc128 *crc);
     \return Контрольная сумма
     \brief Вычисление контрольной суммы "за один присест"
 */
-CRC_NOTHROW crc_u128 crc128_checksum(Crc128 *crc, const void *bytes, size_t size);
+CRC_EXPORT CRC_NOTHROW crc_u128 crc128_checksum(Crc128 *crc, const void *bytes, size_t size);
 #endif /* CRC_HAS_128BIT_ALGO */
 
 CRC_EXTERN_C_END

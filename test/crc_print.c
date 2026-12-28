@@ -1,4 +1,17 @@
+#if defined(__BORLANDC__)
+#include <stdint.h>
+#ifndef PRIX16
+#define PRIX16 "X"
+#endif
+#ifndef PRIX32
+#define PRIX32 "X"
+#endif
+#ifndef PRIX64
+#define PRIX64 "I64X"
+#endif
+#else
 #include <inttypes.h>
+#endif
 #include <stdio.h>
 
 #include "crc/catalog.h"

@@ -64,6 +64,8 @@ else ifeq ($(CC),armclang)
 include platforms/armclang.mk
 else ifeq ($(CC),iccarm)
 include platforms/iccarm.mk
+else ifeq ($(CC),bcc32)
+include platforms/bcc.mk
 else
 $(error Unknown compiler!)
 endif

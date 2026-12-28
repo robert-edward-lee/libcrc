@@ -143,6 +143,12 @@
 #define CRC_ALWAYS_INLINE CRC_INLINE
 #endif /* always_inline */
 
+#if defined(_WIN32) /* export */
+#define CRC_EXPORT __declspec(dllexport)
+#else
+#define CRC_EXPORT
+#endif /* export */
+
 /******************************************************************************/
 /*                            Compiler Intrinsics                             */
 /******************************************************************************/
